@@ -4,6 +4,6 @@ namespace robots {
         Kinematics(); 
         ~Kinematics(); 
         std::vector<float> forward(std::vector<float> joint_config);
-        std::vector<float> inverse(std::vector<float> ee_pose);
+        std::vector<float> inverse(std::vector<float> ee_pose, std::vector<float> vfree_input);
     }; 
 }

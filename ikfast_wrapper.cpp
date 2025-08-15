@@ -93,7 +93,7 @@ namespace robots {
         Kinematics(); 
         ~Kinematics(); 
         std::vector<float> forward(std::vector<float> joint_config);
-        std::vector<float> inverse(std::vector<float> ee_pose);
+        std::vector<float> inverse(std::vector<float> ee_pose, std::vector<float> vfree_input);
     }; 
     Kinematics::Kinematics() { 
         #if IK_VERSION > 54
@@ -139,7 +139,7 @@ namespace robots {
 
         return ee_pose;
     }
-    std::vector<float> Kinematics::inverse(std::vector<float> ee_pose) {
+    std::vector<float> Kinematics::inverse(std::vector<float> ee_pose, std::vector<float> vfree_input) {
         IKREAL_TYPE eerot[9],eetrans[3];
         std::vector<float> joint_configs;
 
@@ -153,6 +153,9 @@ namespace robots {
             std::vector<IKSolution> vsolutions;
 #endif
             std::vector<IKREAL_TYPE> vfree(num_free_parameters);
+            vfree[0] = vfree_input[0];
+
+            // std::cout << "vfree: " << vfree[0] << std::endl;
 
             eetrans[0] = ee_pose[0];
             eetrans[1] = ee_pose[1];
@@ -247,6 +250,7 @@ namespace robots {
             std::vector<IKSolution> vsolutions;
 #endif
             std::vector<IKREAL_TYPE> vfree(num_free_parameters);
+            vfree[0] = vfree_input[0];
 
             eerot[0] = ee_pose[0]; eerot[1] = ee_pose[1]; eerot[2] = ee_pose[2];  eetrans[0] = ee_pose[3];
             eerot[3] = ee_pose[4]; eerot[4] = ee_pose[5]; eerot[5] = ee_pose[6];  eetrans[1] = ee_pose[7];
