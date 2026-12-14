@@ -153,7 +153,9 @@ namespace robots {
             std::vector<IKSolution> vsolutions;
 #endif
             std::vector<IKREAL_TYPE> vfree(num_free_parameters);
-            vfree[0] = vfree_input[0];
+            if (num_free_parameters > 0) {
+                vfree[0] = vfree_input[0];
+            }
 
             // std::cout << "vfree: " << vfree[0] << std::endl;
 
@@ -250,7 +252,9 @@ namespace robots {
             std::vector<IKSolution> vsolutions;
 #endif
             std::vector<IKREAL_TYPE> vfree(num_free_parameters);
-            vfree[0] = vfree_input[0];
+            if (num_free_parameters > 0) {
+                vfree[0] = vfree_input[0];
+            }
 
             eerot[0] = ee_pose[0]; eerot[1] = ee_pose[1]; eerot[2] = ee_pose[2];  eetrans[0] = ee_pose[3];
             eerot[3] = ee_pose[4]; eerot[4] = ee_pose[5]; eerot[5] = ee_pose[6];  eetrans[1] = ee_pose[7];
